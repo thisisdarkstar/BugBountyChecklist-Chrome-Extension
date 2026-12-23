@@ -13,6 +13,7 @@ A Chrome and Firefox extension for bug bounty hunters providing quick access to 
 - **58 built-in categories** - 50 technique checklists plus 8 modern playbooks (AI/LLM Security, SAML/SSO, Client-Side & Browser, HTTP/2 & HTTP/3, CI/CD & Supply Chain, Cloud & Edge, Modern Recon & JS Analysis, Reporting & Impact)
 - **Techniques + Payloads tabs** - Overlapping categories (SQL Injection, IDOR, OAuth, RCE, etc.) show the checklist and payload list together
 - **Target Workspace** - Save multiple targets (URL, host, token, cookie, collaborator, notes); `${TARGET}`, `${HOST}`, `${TOKEN}`, `${COOKIE}`, `${COLLAB}` variables are substituted when copying any payload, technique, or command
+- **Payload notes & worked tagging** - Annotate any payload with findings/context and mark **Worked on this target**; notes are saved per workspace, listed in Workspace, and included in workspace export/import
 - **Persistent checklist progress** - Checked items are saved per target workspace, with progress counter and JSON export/import
 - **Copy as curl** - Build a ready-to-run curl command from the active target's URL, token, cookie, method, path, and body
 - **Payload transforms** - Copy payloads raw, URL-encoded (x1/x2), HTML-encoded, JSON-escaped, Base64, or case-swapped
@@ -95,6 +96,8 @@ Open the **Workspace** view to store target URL, host, token, cookie, collaborat
 | `{{COLLAB}}` | Collaborator / OAST domain |
 
 Unresolved variables are left intact and the copy toast reminds you to set them. Workspaces and checklist progress are saved in `chrome.storage.local` and can be exported/imported as JSON.
+
+In a payload tab, click the **📝** button on any payload to add a note or mark it **Worked on this target**. Annotated payloads keep a visible marker, and all notes are listed under Workspace → Payload notes for the active target.
 
 ### Search
 

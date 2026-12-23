@@ -317,6 +317,7 @@
       notes: '',
       checked: {},
       methodology: {},
+      payloadNotes: {},
       updated: Date.now()
     };
   }
@@ -341,6 +342,7 @@
         notes: (w && w.notes) || '',
         checked: (w && w.checked && typeof w.checked === 'object') ? w.checked : {},
         methodology: (w && w.methodology && typeof w.methodology === 'object') ? w.methodology : {},
+        payloadNotes: (w && w.payloadNotes && typeof w.payloadNotes === 'object') ? w.payloadNotes : {},
         updated: (w && w.updated) || Date.now()
       };
     });
@@ -413,6 +415,38 @@
 
   function hasUnresolvedVariables(text) {
     return /\{\{\s*(TARGET|HOST|TOKEN|COOKIE|COLLAB)\s*\}\}/i.test(String(text));
+  }
+
+  // ---------- Payload notes ----------
+
+  function payloadNoteKey(catId, payload) {
+    return catId + '\u0000' + String(payload);
+  }
+
+  function getPayloadNotes(ws) {
+    if (!ws.payloadNotes || typeof ws.payloadNotes !== 'object') ws.payloadNotes = {};
+    return ws.payloadNotes;
+  }
+
+  function getPayloadNote(ws, catId, payload) {
+    var notes = getPayloadNotes(ws);
+    var entry = notes[payloadNoteKey(catId, payload)];
+    return entry && typeof entry === 'object' ? entry : null;
+  }
+
+  function getWorkspaceNoteEntries(ws) {
+    var notes = getPayloadNotes(ws);
+    var entries = [];
+    Object.keys(notes).forEach(function(key) {
+      var value = notes[key];
+      if (!value || typeof value !== 'object') return;
+      var sep = key.indexOf('\u0000');
+      var catId = sep >= 0 ? key.slice(0, sep) : '';
+      var payload = sep >= 0 ? key.slice(sep + 1) : key;
+      entries.push({ key: key, catId: catId, payload: payload, note: value.note || '', worked: !!value.worked, workspace: value.workspace || ws.name || '', updated: value.updated || 0 });
+    });
+    entries.sort(function(a, b) { return (b.updated || 0) - (a.updated || 0); });
+    return entries;
   }
 
   // ---------- Payload transforms ----------
@@ -867,6 +901,15 @@
         '<input type="text" id="payloadFilter" class="payload-filter" placeholder="Filter all ' + Number(payloads.length).toLocaleString() + ' payloads...">' +
         '<div class="payload-meta" id="payloadMeta"></div>' +
         '</div>';
+      html += '<div class="payload-note-panel" id="payloadNotePanel" style="display:none">' +
+        '<div class="payload-note-head"><span class="payload-note-title">📝 Payload note</span>' +
+        '<span class="payload-note-target" id="payloadNoteTarget"></span>' +
+        '<button class="note-close-btn" id="payloadNoteClose" title="Close note">×</button></div>' +
+        '<pre class="payload-note-preview" id="payloadNotePreview"></pre>' +
+        '<textarea id="payloadNoteText" class="ws-input ws-textarea" placeholder="What happened? Endpoint, response, bypass context..."></textarea>' +
+        '<label class="payload-note-worked"><input type="checkbox" id="payloadNoteWorked"> Worked on this target</label>' +
+        '<div class="payload-note-actions"><button id="payloadNoteSave" class="ws-btn primary">Save note</button>' +
+        '<button id="payloadNoteDelete" class="ws-btn danger">Delete</button></div></div>';
       html += '<div class="payload-grid" id="payloadGrid"></div>';
       html += '<div class="load-more-wrap"><button id="loadMoreBtn" class="load-more-btn" style="display:none">Load more</button></div>';
 
@@ -889,9 +932,17 @@
         var total = payloads.length;
         var filtered = view.filtered;
         var sliceEnd = Math.min(filtered.length, view.limit);
+        var wsNow = getActiveWorkspace();
         var parts = [];
         for (var i = 0; i < sliceEnd; i++) {
-          parts.push('<div class="payload-item" data-idx="' + i + '"><span class="payload-text">' + esc(filtered[i]) + '</span></div>');
+          var rawPayload = filtered[i];
+          var payloadNote = getPayloadNote(wsNow, fileEntry.category, rawPayload);
+          var noteBtnClass = 'payload-note-btn' + (payloadNote ? ' has-note' : '') + (payloadNote && payloadNote.worked ? ' worked' : '');
+          var noteTitle = payloadNote
+            ? ((payloadNote.worked ? 'Worked on ' + (wsNow.name || 'this target') : 'Note') + (payloadNote.note ? ': ' + payloadNote.note : ''))
+            : 'Add note';
+          parts.push('<div class="payload-item" data-idx="' + i + '"><span class="payload-text">' + esc(rawPayload) + '</span>' +
+            '<button class="' + noteBtnClass + '" data-idx="' + i + '" title="' + esc(noteTitle) + '" aria-label="Payload note">📝</button></div>');
         }
         grid.innerHTML = parts.join('');
 
@@ -903,6 +954,18 @@
               if (arr[idx] !== undefined) copyProcessed(arr[idx], view.transform);
             };
           })(j));
+        }
+
+        var noteBtns = grid.querySelectorAll('.payload-note-btn');
+        for (var nb = 0; nb < noteBtns.length; nb++) {
+          noteBtns[nb].addEventListener('click', (function(btn) {
+            return function(e) {
+              e.stopPropagation();
+              var arr = view.filtered;
+              var idx = Number(btn.dataset.idx);
+              if (arr[idx] !== undefined) openNoteEditor(arr[idx]);
+            };
+          })(noteBtns[nb]));
         }
 
         var meta = document.getElementById('payloadMeta');
@@ -1014,6 +1077,67 @@
         });
       }
 
+      var openNotePayload = null;
+      var notePanel = document.getElementById('payloadNotePanel');
+      var notePreview = document.getElementById('payloadNotePreview');
+      var noteTarget = document.getElementById('payloadNoteTarget');
+      var noteText = document.getElementById('payloadNoteText');
+      var noteWorked = document.getElementById('payloadNoteWorked');
+      var noteSave = document.getElementById('payloadNoteSave');
+      var noteDelete = document.getElementById('payloadNoteDelete');
+      var noteClose = document.getElementById('payloadNoteClose');
+
+      function closeNoteEditor() {
+        openNotePayload = null;
+        if (notePanel) notePanel.style.display = 'none';
+      }
+
+      function openNoteEditor(rawPayload) {
+        if (!notePanel) return;
+        openNotePayload = rawPayload;
+        var wsNow = getActiveWorkspace();
+        var existing = getPayloadNote(wsNow, fileEntry.category, rawPayload);
+        notePreview.textContent = rawPayload;
+        noteTarget.textContent = 'Workspace: ' + (wsNow.name || 'Default');
+        noteText.value = existing ? (existing.note || '') : '';
+        noteWorked.checked = !!(existing && existing.worked);
+        noteDelete.disabled = !existing;
+        notePanel.style.display = 'block';
+        noteText.focus();
+      }
+
+      if (noteSave) {
+        noteSave.addEventListener('click', function() {
+          if (openNotePayload === null) return;
+          var wsNow = getActiveWorkspace();
+          var notes = getPayloadNotes(wsNow);
+          var key = payloadNoteKey(fileEntry.category, openNotePayload);
+          var text = noteText.value.trim();
+          var worked = !!noteWorked.checked;
+          if (!text && !worked) delete notes[key];
+          else notes[key] = { note: text, worked: worked, workspace: wsNow.name || '', updated: Date.now() };
+          touchWorkspace(wsNow);
+          saveWorkspaceState();
+          closeNoteEditor();
+          applyView();
+          showToast(!text && !worked ? 'Note removed' : 'Note saved');
+        });
+      }
+      if (noteDelete) {
+        noteDelete.addEventListener('click', function() {
+          if (openNotePayload === null) return;
+          var wsNow = getActiveWorkspace();
+          var notes = getPayloadNotes(wsNow);
+          delete notes[payloadNoteKey(fileEntry.category, openNotePayload)];
+          touchWorkspace(wsNow);
+          saveWorkspaceState();
+          closeNoteEditor();
+          applyView();
+          showToast('Note removed');
+        });
+      }
+      if (noteClose) noteClose.addEventListener('click', closeNoteEditor);
+
       var loadMore = document.getElementById('loadMoreBtn');
       if (loadMore) {
         loadMore.addEventListener('click', function() {
@@ -1095,7 +1219,45 @@
       '<div class="ws-actions"><button id="copyCurlBtn" class="ws-btn primary">Copy as curl</button></div>' +
       '</div>';
 
+    var noteEntries = getWorkspaceNoteEntries(ws);
+    html += '<div class="workspace-section">' +
+      '<div class="section-title">📝 Payload notes <span class="ws-note-count">' + noteEntries.length + '</span></div>';
+    if (!noteEntries.length) {
+      html += '<p class="ws-empty">No payload notes yet. Open a payload category, click 📝 on a payload, and annotate what you tried. Notes are saved per workspace.</p>';
+    } else {
+      noteEntries.forEach(function(entry, idx) {
+        var cat = findCategoryById(entry.catId) || findCategoryByPayload(entry.catId);
+        var catName = cat ? ((cat.icon || '📌') + ' ' + cat.name) : entry.catId;
+        html += '<div class="ws-note-row">' +
+          '<div class="ws-note-head"><span class="ws-note-cat">' + esc(catName) + '</span>' +
+          (entry.worked ? '<span class="meta-badge worked-badge">✅ Worked on ' + esc(entry.workspace || ws.name || 'target') + '</span>' : '') +
+          '<button class="ws-note-del ws-btn danger" data-note-idx="' + idx + '" title="Delete note">Remove</button></div>' +
+          '<pre class="ws-note-payload">' + esc(entry.payload) + '</pre>' +
+          (entry.note ? '<div class="ws-note-text">' + esc(entry.note) + '</div>' : '') +
+          '</div>';
+      });
+    }
+    html += '</div>';
+
     mainPanel.innerHTML = html;
+
+    var wsNoteDelBtns = mainPanel.querySelectorAll('.ws-note-del');
+    for (var ni = 0; ni < wsNoteDelBtns.length; ni++) {
+      wsNoteDelBtns[ni].addEventListener('click', (function(btn) {
+        return function() {
+          var idx = Number(btn.dataset.noteIdx);
+          var entry = noteEntries[idx];
+          if (!entry) return;
+          var targetWs = getActiveWorkspace();
+          var notes = getPayloadNotes(targetWs);
+          delete notes[entry.key];
+          touchWorkspace(targetWs);
+          saveWorkspaceState();
+          renderWorkspace();
+          showToast('Note removed');
+        };
+      })(wsNoteDelBtns[ni]));
+    }
 
     function bindInput(id, field) {
       var el = document.getElementById(id);
