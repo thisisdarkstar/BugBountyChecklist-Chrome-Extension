@@ -1186,3 +1186,156 @@ body {
   background: rgba(255, 255, 255, 0.22);
   color: #fff;
 }
+
+/* Methodology workflow view */
+.phase-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.phase-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.phase-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.7rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.phase-summary::-webkit-details-marker {
+  display: none;
+}
+
+.phase-num {
+  font-family: 'SF Mono', 'Fira Code', Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--bg3);
+  border-radius: 5px;
+  padding: 0.1rem 0.3rem;
+  flex-shrink: 0;
+}
+
+.phase-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--text);
+}
+
+.phase-progress {
+  font-size: 0.68rem;
+  color: var(--text3);
+  white-space: nowrap;
+  background: var(--bg3);
+  border-radius: 10px;
+  padding: 0.1rem 0.45rem;
+  flex-shrink: 0;
+}
+
+.phase-card[open] .phase-progress {
+  color: var(--accent);
+}
+
+.phase-body {
+  padding: 0 0.7rem 0.7rem;
+  border-top: 1px solid var(--border);
+}
+
+.phase-goal {
+  font-size: 0.8rem;
+  color: var(--text2);
+  margin: 0.55rem 0;
+  line-height: 1.5;
+}
+
+.phase-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.6rem;
+}
+
+.phase-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.phase-check {
+  flex-shrink: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.12rem;
+  border-radius: 4px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: all 0.15s;
+}
+
+.phase-check:hover {
+  border-color: var(--accent);
+}
+
+.phase-check.checked {
+  background: var(--success);
+  border-color: var(--success);
+  color: #fff;
+}
+
+.phase-step-text {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.phase-check.checked + .phase-step-text {
+  color: var(--text3);
+}
+
+.phase-cats-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text3);
+  margin: 0.6rem 0 0.35rem;
+  font-weight: 700;
+}
+
+.phase-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.phase-cat-btn {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text2);
+  border-radius: 12px;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.phase-cat-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}

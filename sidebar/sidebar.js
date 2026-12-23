@@ -53,9 +53,11 @@
     infra: 'Infra & Cloud'
   };
 
+  var METHODOLOGY_PATH = 'assets/data/methodology.json';
   var data = null;
   var payloadManifest = { baseUrl: PAYLOAD_REPO_BASE, files: [] };
   var externalSources = null;
+  var methodology = null;
   var categories = [];
   var currentCat = null;
   var activeTab = null;
@@ -99,7 +101,7 @@
         loadFavorites(function() {
           Promise.all([loadData(), loadWorkspaceState()])
             .then(function() {
-              return Promise.all([loadPayloadManifest(), loadExternalSources()]);
+              return Promise.all([loadPayloadManifest(), loadExternalSources(), loadMethodology()]);
             })
             .then(function() {
               buildCategories();
@@ -256,6 +258,20 @@
       });
   }
 
+  function loadMethodology() {
+    return fetch(chrome.runtime.getURL(METHODOLOGY_PATH))
+      .then(function(r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function(m) {
+        if (m && Array.isArray(m.phases)) methodology = m;
+      })
+      .catch(function(err) {
+        console.error('Failed to load methodology:', err);
+      });
+  }
+
   function loadPayloadBundle() {
     if (payloadBundle) return Promise.resolve(payloadBundle);
     if (payloadBundlePromise) return payloadBundlePromise;
@@ -300,6 +316,7 @@
       collab: '',
       notes: '',
       checked: {},
+      methodology: {},
       updated: Date.now()
     };
   }
@@ -323,6 +340,7 @@
         collab: (w && w.collab) || '',
         notes: (w && w.notes) || '',
         checked: (w && w.checked && typeof w.checked === 'object') ? w.checked : {},
+        methodology: (w && w.methodology && typeof w.methodology === 'object') ? w.methodology : {},
         updated: (w && w.updated) || Date.now()
       };
     });
@@ -443,6 +461,14 @@
       icon: '🗂️',
       items: [],
       special: 'workspace'
+    });
+
+    categories.push({
+      id: 'methodology',
+      name: 'Testing Methodology',
+      icon: '🧭',
+      items: [],
+      special: 'methodology'
     });
 
     var usedPayload = {};
@@ -642,6 +668,8 @@
       activeTab = 'sources';
     } else if (cat.special === 'workspace') {
       activeTab = 'workspace';
+    } else if (cat.special === 'methodology') {
+      activeTab = 'methodology';
     } else if (tab) {
       activeTab = tab;
     } else {
@@ -660,6 +688,10 @@
 
     if (currentCat.special === 'workspace') {
       renderWorkspace();
+      return;
+    }
+    if (currentCat.special === 'methodology') {
+      renderMethodology();
       return;
     }
     if (currentCat.special === 'external-sources') {
@@ -1234,6 +1266,144 @@
 
   function shellQuote(str) {
     return "'" + String(str).replace(/'/g, "'\\''") + "'";
+  }
+
+  // ---------- Methodology workflow view ----------
+
+  function renderMethodology() {
+    if (!methodology || !Array.isArray(methodology.phases)) {
+      mainPanel.innerHTML = '<div class="content-header sticky"><div class="content-title">🧭 Testing Methodology</div></div>' +
+        '<div class="payload-error"><div class="welcome-icon">📡</div><h2>Methodology unavailable</h2><p>Could not load methodology.json.</p></div>';
+      return;
+    }
+
+    var ws = getActiveWorkspace();
+    if (!ws.methodology || typeof ws.methodology !== 'object') ws.methodology = {};
+    var phases = methodology.phases;
+
+    function countDone(phase) {
+      var prog = ws.methodology[phase.id] || {};
+      var done = 0;
+      for (var i = 0; i < phase.steps.length; i++) {
+        if (prog[String(i)]) done++;
+      }
+      return done;
+    }
+
+    var totalSteps = 0, doneSteps = 0;
+    phases.forEach(function(p) {
+      totalSteps += p.steps.length;
+      doneSteps += countDone(p);
+    });
+
+    var html = '<div class="content-header sticky">' +
+      '<div class="content-title">🧭 ' + esc(methodology.title || 'Testing Methodology') + '</div>' +
+      '<div class="content-subtitle" id="methodologySubtitle">' + doneSteps + '/' + totalSteps + ' workflow steps checked</div>' +
+      '</div>';
+    html += '<p class="sources-note">' + esc(methodology.subtitle || '') + '</p>';
+    html += '<div class="phase-list">';
+
+    phases.forEach(function(phase, pi) {
+      var done = countDone(phase);
+      html += '<details class="phase-card"' + (pi === 0 ? ' open' : '') + ' data-phase="' + esc(phase.id) + '">' +
+        '<summary class="phase-summary">' +
+        '<span class="phase-num">' + String(pi + 1).padStart(2, '0') + '</span>' +
+        '<span class="phase-title">' + esc((phase.icon || '') + ' ' + phase.name) + '</span>' +
+        '<span class="phase-progress" data-phase-progress="' + esc(phase.id) + '">' + done + '/' + phase.steps.length + '</span>' +
+        '</summary>' +
+        '<div class="phase-body">' +
+        (phase.goal ? '<p class="phase-goal">' + esc(phase.goal) + '</p>' : '') +
+        '<div class="phase-steps">';
+
+      phase.steps.forEach(function(step, idx) {
+        var isDone = !!(ws.methodology[phase.id] && ws.methodology[phase.id][String(idx)]);
+        html += '<div class="phase-step">' +
+          '<button class="phase-check' + (isDone ? ' checked' : '') + '" data-phase="' + esc(phase.id) + '" data-step="' + idx + '" aria-pressed="' + (isDone ? 'true' : 'false') + '">' +
+          '<svg viewBox="0 0 24 24" width="11" height="11"><polyline points="20 6 9 17 4 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          '</button><span class="phase-step-text">' + esc(step) + '</span></div>';
+      });
+      html += '</div>';
+
+      if (Array.isArray(phase.commands) && phase.commands.length) {
+        var cmdText = phase.commands.join('\n');
+        html += '<div class="code-block"><div class="code-header"><span class="code-label">' + esc(phase.id === 'reporting' ? 'Report skeleton' : 'Suggested commands') + '</span>' +
+          '<button class="copy-btn" data-code="' + esc(cmdText) + '">Copy</button></div>' +
+          '<pre class="code-content">' + esc(cmdText) + '</pre></div>';
+      }
+
+      if (Array.isArray(phase.categories) && phase.categories.length) {
+        html += '<div class="phase-cats-label">Linked categories</div><div class="phase-cats">';
+        phase.categories.forEach(function(catId) {
+          var c = findCategoryById(catId) || findCategoryByPayload(catId);
+          if (!c) return;
+          html += '<button class="phase-cat-btn" data-cat="' + esc(c.id) + '">' + esc((c.icon || '📌') + ' ' + c.name) + '</button>';
+        });
+        html += '</div>';
+      }
+
+      html += '</div></details>';
+    });
+
+    html += '</div>';
+    mainPanel.innerHTML = html;
+    setupContentEvents();
+
+    function updateMethodologyProgress() {
+      var workspace = getActiveWorkspace();
+      if (!workspace.methodology || typeof workspace.methodology !== 'object') workspace.methodology = {};
+      var total = 0, done = 0;
+      phases.forEach(function(p) {
+        var prog = workspace.methodology[p.id] || {};
+        total += p.steps.length;
+        for (var i = 0; i < p.steps.length; i++) {
+          if (prog[String(i)]) done++;
+        }
+      });
+      var sub = document.getElementById('methodologySubtitle');
+      if (sub) sub.textContent = done + '/' + total + ' workflow steps checked';
+    }
+
+    var checks = mainPanel.querySelectorAll('.phase-check');
+    for (var i = 0; i < checks.length; i++) {
+      checks[i].addEventListener('click', function() {
+        var phaseId = this.dataset.phase;
+        var stepIdx = String(this.dataset.step);
+        var workspace = getActiveWorkspace();
+        if (!workspace.methodology || typeof workspace.methodology !== 'object') workspace.methodology = {};
+        if (!workspace.methodology[phaseId] || typeof workspace.methodology[phaseId] !== 'object') workspace.methodology[phaseId] = {};
+        var isChecked = !this.classList.contains('checked');
+        this.classList.toggle('checked', isChecked);
+        this.setAttribute('aria-pressed', isChecked ? 'true' : 'false');
+        if (isChecked) workspace.methodology[phaseId][stepIdx] = true;
+        else delete workspace.methodology[phaseId][stepIdx];
+        touchWorkspace(workspace);
+        saveWorkspaceState();
+
+        var phase = null;
+        for (var p = 0; p < phases.length; p++) {
+          if (phases[p].id === phaseId) { phase = phases[p]; break; }
+        }
+        if (phase) {
+          var phaseDone = 0;
+          for (var s = 0; s < phase.steps.length; s++) {
+            if (workspace.methodology[phaseId][String(s)]) phaseDone++;
+          }
+          var progressEl = mainPanel.querySelector('[data-phase-progress="' + phaseId + '"]');
+          if (progressEl) progressEl.textContent = phaseDone + '/' + phase.steps.length;
+        }
+        updateMethodologyProgress();
+      });
+    }
+
+    var catBtns = mainPanel.querySelectorAll('.phase-cat-btn');
+    for (var j = 0; j < catBtns.length; j++) {
+      catBtns[j].addEventListener('click', (function(btn) {
+        return function() {
+          var cat = findCategoryById(btn.dataset.cat) || findCategoryByPayload(btn.dataset.cat);
+          if (cat) selectCategory(cat);
+        };
+      })(catBtns[j]));
+    }
   }
 
   // ---------- External sources ----------

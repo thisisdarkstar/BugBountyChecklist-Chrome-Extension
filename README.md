@@ -9,6 +9,7 @@ A Chrome and Firefox extension for bug bounty hunters providing quick access to 
 
 - **Side Panel (Chrome) / Sidebar (Firefox)** - Access payloads without leaving your current tab
 - **33,000+ Payloads across 34 categories** - Loaded dynamically from the [BountyChecklist-Payloads](https://github.com/thisisdarkstar/BountyChecklist-Payloads) manifest, with an offline bundle (~2.7 MB) for instant search and copying
+- **Methodology Workflow** - A 7-phase, 44-step testing workflow (Recon → Auth → Injection → Protocol → Client & Logic → Infra/Cloud → Reporting) with per-workspace progress, suggested commands, and clickable links into all 72 technique/payload categories
 - **58 built-in categories** - 50 technique checklists plus 8 modern playbooks (AI/LLM Security, SAML/SSO, Client-Side & Browser, HTTP/2 & HTTP/3, CI/CD & Supply Chain, Cloud & Edge, Modern Recon & JS Analysis, Reporting & Impact)
 - **Techniques + Payloads tabs** - Overlapping categories (SQL Injection, IDOR, OAuth, RCE, etc.) show the checklist and payload list together
 - **Target Workspace** - Save multiple targets (URL, host, token, cookie, collaborator, notes); `${TARGET}`, `${HOST}`, `${TOKEN}`, `${COOKIE}`, `${COLLAB}` variables are substituted when copying any payload, technique, or command
@@ -76,6 +77,10 @@ The root `manifest.json` is Firefox-clean (`sidebar_action`, `background.scripts
 - **Sources** - Open the curated external payload repositories list
 - **Workspace** - Save target details, variables, notes, checklist progress, and build curl commands
 - **Refresh** - Re-fetch the payload manifest and external sources from GitHub
+
+### Methodology Workflow
+
+Open **🧭 Testing Methodology** at the top of the category list for a phase-by-phase workflow. Each phase has a goal, checklist steps (progress saved per workspace), suggested commands with copy buttons, and linked category chips that jump directly to the relevant technique or payload list.
 
 ### Target Workspace & Variables
 
@@ -149,6 +154,7 @@ Adjust text size using the S/M/L buttons and toggle dark/light using the icon in
 └── assets/
     ├── data/
     │   ├── vulnerabilities.json   # Built-in technique checklists, modern playbooks + payload mappings
+    │   ├── methodology.json       # 7-phase workflow: steps, suggested commands, linked categories
     │   ├── payloads-bundle.json   # Offline bundle of all 33,589 payloads (instant copy + global search)
     │   ├── payloads-manifest.json # Offline fallback snapshot of payload manifest
     │   └── external-sources.json  # Offline fallback snapshot of external sources
