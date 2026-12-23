@@ -12,7 +12,8 @@ A Chrome and Firefox extension for bug bounty hunters providing quick access to 
 - **Methodology Workflow** - A 7-phase, 44-step testing workflow (Recon → Auth → Injection → Protocol → Client & Logic → Infra/Cloud → Reporting) with per-workspace progress, suggested commands, and clickable links into all 72 technique/payload categories
 - **58 built-in categories** - 50 technique checklists plus 8 modern playbooks (AI/LLM Security, SAML/SSO, Client-Side & Browser, HTTP/2 & HTTP/3, CI/CD & Supply Chain, Cloud & Edge, Modern Recon & JS Analysis, Reporting & Impact)
 - **Techniques + Payloads tabs** - Overlapping categories (SQL Injection, IDOR, OAuth, RCE, etc.) show the checklist and payload list together
-- **Target Workspace** - Save multiple targets (URL, host, token, cookie, collaborator, notes); `${TARGET}`, `${HOST}`, `${TOKEN}`, `${COOKIE}`, `${COLLAB}` variables are substituted when copying any payload, technique, or command
+- **Target Workspace** - Save multiple targets (URL, host, token, cookie, collaborator, notes); `{{TARGET}}`, `{{HOST}}`, `{{TOKEN}}`, `{{COOKIE}}`, `{{COLLAB}}` variables are substituted when copying any payload, technique, or command
+- **Report Helper & CVSS v3.1** - Auto-saved report drafts with 10 impact templates, CVSS base score calculator + vector, and one-click Markdown report / impact statement copying
 - **Payload notes & worked tagging** - Annotate any payload with findings/context and mark **Worked on this target**; notes are saved per workspace, listed in Workspace, and included in workspace export/import
 - **Persistent checklist progress** - Checked items are saved per target workspace, with progress counter and JSON export/import
 - **Copy as curl** - Build a ready-to-run curl command from the active target's URL, token, cookie, method, path, and body
@@ -77,11 +78,16 @@ The root `manifest.json` is Firefox-clean (`sidebar_action`, `background.scripts
 - **Random** - Get a random payload from the offline payload bundle
 - **Sources** - Open the curated external payload repositories list
 - **Workspace** - Save target details, variables, notes, checklist progress, and build curl commands
+- **Report** - Draft a finding with impact templates, CVSS v3.1 calculator, and Markdown preview
 - **Refresh** - Re-fetch the payload manifest and external sources from GitHub
 
 ### Methodology Workflow
 
 Open **🧭 Testing Methodology** at the top of the category list for a phase-by-phase workflow. Each phase has a goal, checklist steps (progress saved per workspace), suggested commands with copy buttons, and linked category chips that jump directly to the relevant technique or payload list.
+
+### Report Helper & CVSS
+
+Open **📝 Report Helper** to draft a report for the active workspace. It includes 10 impact templates (IDOR/BOLA, BFLA, XSS, SQLi, SSRF, auth bypass, business logic, AI/LLM prompt injection, plus a blank template), a CVSS v3.1 base score calculator with copyable vector, auto-saved fields per workspace, `{{TARGET}}` variable resolution in the preview/copy output, and one-click Markdown report or impact statement copying.
 
 ### Target Workspace & Variables
 

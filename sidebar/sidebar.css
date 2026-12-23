@@ -1537,3 +1537,117 @@ body {
   white-space: pre-wrap;
   word-break: break-word;
 }
+
+/* Report helper & CVSS calculator */
+.report-section {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem;
+  margin-bottom: 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.report-section .ws-row {
+  margin-bottom: 0;
+  align-items: center;
+}
+
+.report-section .ws-row .ws-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.report-textarea {
+  min-height: 4rem;
+}
+
+.cvss-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+}
+
+.cvss-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.68rem;
+  color: var(--text2);
+  font-weight: 600;
+}
+
+.cvss-select {
+  padding: 0.3rem 0.4rem;
+  font-size: 0.76rem;
+}
+
+.cvss-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.cvss-score {
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-family: 'SF Mono', 'Fira Code', Consolas, monospace;
+  color: var(--text);
+}
+
+.cvss-severity {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.12rem 0.45rem;
+  border-radius: 10px;
+  background: var(--bg3);
+  color: var(--text2);
+}
+
+.cvss-severity.severity-none { color: var(--text3); }
+.cvss-severity.severity-low { color: #38bdf8; background: rgba(56, 189, 248, 0.14); }
+.cvss-severity.severity-medium { color: #fbbf24; background: rgba(251, 191, 36, 0.14); }
+.cvss-severity.severity-high { color: #fb923c; background: rgba(251, 146, 60, 0.16); }
+.cvss-severity.severity-critical { color: #f87171; background: rgba(248, 113, 113, 0.18); }
+
+.cvss-vector {
+  flex: 1 1 100%;
+  font-family: 'SF Mono', 'Fira Code', Consolas, monospace;
+  font-size: 0.66rem;
+  color: var(--text3);
+  word-break: break-all;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.25rem 0.35rem;
+}
+
+.report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.55rem;
+}
+
+.report-preview {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.55rem 0.6rem;
+  font-family: 'SF Mono', 'Fira Code', Consolas, monospace;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--text2);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 22rem;
+  overflow-y: auto;
+}
