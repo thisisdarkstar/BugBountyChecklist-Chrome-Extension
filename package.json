@@ -1,9 +1,19 @@
 {
   "name": "bountychecklist-extension",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "private": true,
+  "description": "BountyChecklist browser extension for Chrome/Edge and Firefox",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "build:chrome": "node scripts/build.mjs"
+    "build:chrome": "node scripts/build.mjs",
+    "build:firefox": "web-ext build --source-dir . --artifacts-dir web-ext-artifacts --overwrite-dest",
+    "lint": "web-ext lint --source-dir .",
+    "sync": "node scripts/sync-data.mjs",
+    "sync:check": "node scripts/sync-data.mjs --check",
+    "validate": "node scripts/validate.mjs",
+    "package": "npm run validate && npm run build && npm run build:firefox"
+  },
+  "devDependencies": {
+    "web-ext": "^10.10.0"
   }
 }

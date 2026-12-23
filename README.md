@@ -2,7 +2,7 @@
 
 A Chrome and Firefox extension for bug bounty hunters providing quick access to vulnerability techniques, 33,000+ payloads, modern testing playbooks, and curated external payload sources in a convenient side panel / sidebar.
 
-![BountyChecklist](https://img.shields.io/badge/Version-2.2.0-blue)
+![BountyChecklist](https://img.shields.io/badge/Version-2.3.0-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
 ## Features
@@ -144,12 +144,20 @@ Adjust text size using the S/M/L buttons and toggle dark/light using the icon in
 
 ```
 ├── manifest.json                  # Firefox-ready manifest (base for Chrome build)
-├── package.json                   # Build scripts (node scripts/build.mjs)
+├── package.json                   # Build, sync, validation, lint and packaging scripts
+├── package-lock.json              # Locked dev dependency (web-ext)
+├── .web-ext-config.mjs            # web-ext ignore rules + output directory config
+├── .github/
+│   └── workflows/
+│       └── build-release.yml      # CI: sync check, validate, lint, build, tag releases
 ├── scripts/
-│   └── build.mjs                  # Generates dist/chrome manifest.json + copies files
+│   ├── build.mjs                  # Generates dist/chrome manifest.json + copies files
+│   ├── sync-data.mjs              # Syncs fallback manifest/sources + rebuilds offline bundle
+│   └── validate.mjs               # Validates manifests, versions, data, DOM ids, cross-repo sync
 ├── dist/
 │   └── chrome/                    # Chrome build output (load this unpacked in Chrome)
 │       └── manifest.json          # Chrome manifest (side_panel + sidePanel permission)
+├── web-ext-artifacts/             # Firefox package output from `npm run build:firefox`
 ├── background/
 │   └── background.js              # Service worker / event page
 ├── popup/
@@ -169,6 +177,30 @@ Adjust text size using the S/M/L buttons and toggle dark/light using the icon in
     │   └── external-sources.json  # Offline fallback snapshot of external sources
     └── icons/                     # Extension icons
 ```
+
+## Development & Release
+
+Requires Node.js 20+ and npm. The payload data lives in the separate `BountyChecklist-Payloads` repository, checked out next to this one by default (or pass `--payload-repo <path>` / set `PAYLOAD_REPO`).
+
+```bash
+npm install                     # installs web-ext for linting and packaging
+npm run build                   # generate Chrome build at dist/chrome
+npm run lint                    # web-ext lint against the Firefox root manifest
+npm run sync -- --payload-repo ../BountyChecklist-Payloads    # sync fallback manifest/sources + rebuild offline bundle
+npm run sync:check -- --payload-repo ../BountyChecklist-Payloads
+npm run validate -- --payload-repo ../BountyChecklist-Payloads
+npm run package                 # validate + Chrome build + Firefox zip in web-ext-artifacts/
+```
+
+What gets verified:
+
+- Version alignment between `package.json`, `manifest.json`, and `vulnerabilities.json`
+- Root manifest stays Firefox-clean; generated `dist/chrome/manifest.json` has the Chrome-only keys
+- Built-in categories, payload mappings, methodology phases/category links, payload metadata and top-index bounds
+- Offline bundle matches the payload manifest (counts, versions, payload arrays) and the payload repo snapshots
+- Every `getElementById(...)` referenced in sidebar/popup JS exists in HTML or JS-rendered markup
+
+The GitHub Actions workflow (`.github/workflows/build-release.yml`) runs the sync check, validation, lint, Chrome build and Firefox packaging on pushes and pull requests. Pushing a `v*` tag (for example `git tag v2.3.0 && git push origin v2.3.0`) creates a GitHub release with both `bountychecklist-*.zip` (Firefox) and `bountychecklist-chrome-*.zip` (Chrome/Edge).
 
 ## Screenshots
 

@@ -1,0 +1,72 @@
+name: Build & Release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout extension
+        uses: actions/checkout@v4
+
+      - name: Checkout payload repository
+        uses: actions/checkout@v4
+        with:
+          repository: thisisdarkstar/BountyChecklist-Payloads
+          ref: master
+          path: payload-repo
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check payload data sync
+        run: node scripts/sync-data.mjs --payload-repo payload-repo --check
+
+      - name: Validate project data and manifests
+        run: node scripts/validate.mjs --payload-repo payload-repo
+
+      - name: Build Chrome extension
+        run: npm run build
+
+      - name: Validate Chrome build
+        run: node scripts/validate.mjs --payload-repo payload-repo
+
+      - name: Lint Firefox source
+        run: npm run lint
+
+      - name: Package Firefox extension
+        run: npm run build:firefox
+
+      - name: Package release artifacts
+        run: |
+          mkdir -p release
+          cp web-ext-artifacts/*.zip release/
+          (cd dist/chrome && zip -qr "../../release/bountychecklist-chrome-${GITHUB_REF_NAME}.zip" .)
+          ls -la release
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: bountychecklist-build
+          path: release/*.zip
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*.zip
+          generate_release_notes: true

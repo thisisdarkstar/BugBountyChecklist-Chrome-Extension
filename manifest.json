@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "BountyChecklist",
-  "version": "2.2.0",
-  "description": "Bug Bounty Vulnerability Checklist - Quick access to 70,000+ payloads and techniques",
+  "version": "2.3.0",
+  "description": "Bug bounty methodology, 33,000+ payloads, checklists, target workspace & report helper",
   "permissions": [
     "storage",
     "activeTab",
