@@ -1,119 +1,156 @@
 # BountyChecklist
 
-A powerful Chrome extension for bug bounty hunters providing quick access to 1000+ vulnerability payloads and techniques via a convenient sidebar panel.
+A Chrome and Firefox extension for bug bounty hunters providing quick access to vulnerability techniques, 33,000+ payloads, modern testing playbooks, and curated external payload sources in a convenient side panel / sidebar.
 
-![BountyChecklist](https://img.shields.io/badge/Version-1.0.0-blue)
+![BountyChecklist](https://img.shields.io/badge/Version-2.2.0-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
 ## Features
 
-- **Sidebar Panel** - Access payloads without leaving your current tab
-- **1000+ Payloads** - Comprehensive SQL injection payloads and more
-- **38 Vulnerability Categories** - Covering OWASP Top 10 and beyond
-- **Light/Dark Theme** - Easy on the eyes for extended hunting sessions
+- **Side Panel (Chrome) / Sidebar (Firefox)** - Access payloads without leaving your current tab
+- **33,000+ Payloads across 34 categories** - Loaded dynamically from the [BountyChecklist-Payloads](https://github.com/thisisdarkstar/BountyChecklist-Payloads) manifest, with an offline bundle (~2.7 MB) for instant search and copying
+- **58 built-in categories** - 50 technique checklists plus 8 modern playbooks (AI/LLM Security, SAML/SSO, Client-Side & Browser, HTTP/2 & HTTP/3, CI/CD & Supply Chain, Cloud & Edge, Modern Recon & JS Analysis, Reporting & Impact)
+- **Techniques + Payloads tabs** - Overlapping categories (SQL Injection, IDOR, OAuth, RCE, etc.) show the checklist and payload list together
+- **Target Workspace** - Save multiple targets (URL, host, token, cookie, collaborator, notes); `${TARGET}`, `${HOST}`, `${TOKEN}`, `${COOKIE}`, `${COLLAB}` variables are substituted when copying any payload, technique, or command
+- **Persistent checklist progress** - Checked items are saved per target workspace, with progress counter and JSON export/import
+- **Copy as curl** - Build a ready-to-run curl command from the active target's URL, token, cookie, method, path, and body
+- **Payload transforms** - Copy payloads raw, URL-encoded (x1/x2), HTML-encoded, JSON-escaped, Base64, or case-swapped
+- **Quick grab commands** - Copy-ready `curl` and `wget` commands for every category's plain-text wordlist
+- **Payload filter & pagination** - Filter large payload lists (e.g. 28k path traversal payloads) and load more without lag
+- **External Sources** - 14 curated third-party repositories (SecLists, Payloads All The Things, PayloadBox, fuzzdb, ...) with copyable raw URLs
+- **Dark/Light Theme** - Dark by default, toggle available in the header
 - **Font Size Options** - Small, Medium, Large for better readability
-- **Fuzzy Search** - Quick payload/technique lookup
-- **Copy to Clipboard** - One-click copy for any payload
-- **Favorites** - Save your go-to payloads for quick access
-- **Responsive Design** - Works seamlessly in any panel width
+- **Offline Search** - Searches technique checklists, playbooks, external sources, and all 33,000+ bundled payloads
+- **Refresh Data** - Pull the latest payload manifest and external sources from GitHub (cached with offline fallback)
+- **Copy to Clipboard** - One-click copy for any payload or command
+- **Favorites** - Save your go-to checklist items for quick access
 
 ## Supported Categories
 
-- SQL Injection (1488+ payloads)
-- XSS (Cross-Site Scripting)
-- Command Injection
-- SSRF (Server-Side Request Forgery)
-- XXE (XML External Entity)
-- OAuth Vulnerabilities
-- GraphQL Security
-- WebSocket Security
-- HTTP Request Smuggling
-- Prototype Pollution
-- SSTI (Server-Side Template Injection)
-- Subdomain Takeover
-- Race Conditions
-- 2FA Bypass Techniques
-- And 25+ more...
+Payload categories come from the payload repository manifest and include:
+
+- SQL Injection (808 payloads)
+- XSS (916 payloads)
+- Path Traversal (28,179 payloads)
+- SSRF (350 payloads)
+- Sensitive Endpoints (307 payloads)
+- Parameters (419 payloads)
+- RCE, LFI, IDOR, NoSQL Injection, LDAP/XPath Injection, CORS, CSRF, OAuth, JWT, GraphQL
+- Host Header Injection, CRLF Injection, HTTP Request Smuggling, Web Cache Poisoning, Deserialization, File Upload, Prototype Pollution, Cloud Metadata, Subdomain Takeover, WordPress, Bug Bounty Dorks
+- Plus 50 built-in technique/checklist categories (2FA Bypass, Business Logic, Mass Assignment, OAuth, GraphQL, Race Conditions, etc.) and 8 modern playbooks
 
 ## Installation
 
-### From Source
+### Chrome / Edge
 
-1. Clone or download this repository
-2. Open Chrome and navigate to `chrome://extensions/`
-3. Enable "Developer mode" (toggle in top right)
-4. Click "Load unpacked"
-5. Select the `BountyChecklist` folder
-6. The extension icon will appear in your toolbar
+1. Build the Chrome bundle (adds the Chrome-only `sidePanel` permission and `side_panel` entry):
+   ```bash
+   node scripts/build.mjs
+   ```
+   (or `npm run build`) — output goes to `dist/chrome/`
+2. Open `chrome://extensions/`
+3. Enable **Developer mode**
+4. Click **Load unpacked** and select the `dist/chrome` folder
+5. Pin the extension icon and click it to open the popup, then click **Open Sidebar** (or choose a category)
 
-### From Chrome Web Store
+### Firefox (Temporary Add-on)
 
-*(Coming soon)*
+1. Open `about:debugging#/runtime/this-firefox`
+2. Click **Load Temporary Add-on...**
+3. Select `manifest.json` in this folder (the repository root is Firefox-ready with zero manifest warnings; requires Firefox 140+)
+4. Open the sidebar from the extension popup, or via **View → Sidebar → BountyChecklist**
+
+### Cross-browser manifest setup
+
+The root `manifest.json` is Firefox-clean (`sidebar_action`, `background.scripts`, no Chrome-only keys). `scripts/build.mjs` reads that manifest and generates the Chrome variant in `dist/chrome` with `side_panel`, `sidePanel` permission, and `background.service_worker`. The JS detects which sidebar API exists at runtime, and falls back to a standalone popup window if neither is available.
 
 ## Usage
-
-### Opening the Sidebar
-
-- Click the extension icon in your toolbar
-- Or use the keyboard shortcut: `Ctrl+Shift+B` (Mac: `Command+Shift+B`)
 
 ### Quick Actions
 
 - **Headers** - Common HTTP headers for testing
-- **Favorites** - View your saved payloads
-- **Random** - Get a random payload for inspiration
+- **Favorites** - View your saved checklist items
+- **Random** - Get a random payload from the offline payload bundle
+- **Sources** - Open the curated external payload repositories list
+- **Workspace** - Save target details, variables, notes, checklist progress, and build curl commands
+- **Refresh** - Re-fetch the payload manifest and external sources from GitHub
+
+### Target Workspace & Variables
+
+Open the **Workspace** view to store target URL, host, token, cookie, collaborator URL, and notes. Use these placeholders anywhere in payloads or commands:
+
+| Variable | Replaced with |
+|----------|---------------|
+| `{{TARGET}}` | Workspace target URL |
+| `{{HOST}}` | Workspace host |
+| `{{TOKEN}}` | Workspace token |
+| `{{COOKIE}}` | Workspace cookie |
+| `{{COLLAB}}` | Collaborator / OAST domain |
+
+Unresolved variables are left intact and the copy toast reminds you to set them. Workspaces and checklist progress are saved in `chrome.storage.local` and can be exported/imported as JSON.
 
 ### Search
 
-Use the search bar to find specific payloads or techniques across all categories.
+Use the search bar (`Ctrl+K`) to search all bundled 33,000+ payloads, technique checklists, and external source links offline.
 
-### Copying Payloads
+### Grabbing Payloads via CLI
 
-Click on any payload to copy it to your clipboard instantly.
+Every payload category shows a copyable block like:
 
-### Font Size
+```bash
+curl -s -o xss.txt https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/xss.txt
+wget -qO xss.txt https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/xss.txt
+curl -s https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/payloads/xss.json | jq '.payloads[]'
+```
 
-Adjust text size using the S/M/L buttons in the header for comfortable reading.
+### Font Size & Theme
 
-### Theme Toggle
-
-Switch between light and dark themes using the sun/moon icon.
+Adjust text size using the S/M/L buttons and toggle dark/light using the icon in the header.
 
 ## Keyboard Shortcuts
 
 | Shortcut | Action |
 |----------|--------|
-| `Ctrl+Shift+B` | Toggle sidebar |
 | `Ctrl+K` | Focus search |
 
 ## Permissions
 
 | Permission | Purpose |
 |------------|---------|
-| `storage` | Save preferences (theme, favorites, font size) |
-| `tabs` | Required for sidebar functionality |
-| `sidePanel` | Chrome side panel API |
+| `storage` | Save preferences, favorites, target workspaces, checklist progress, and manifest cache |
+| `tabs` | Read current tab URL for workspace auto-fill and sidebar functionality |
+| `sidePanel` | Chrome side panel API (present only in `dist/chrome` build) |
 | `activeTab` | Access current tab context |
+| `clipboardWrite` | Copy payloads and commands to clipboard |
+| `host_permissions` | Fetch the payload manifest, payload lists, and external sources from GitHub (Firefox prompts on first Refresh) |
 
 ## File Structure
 
 ```
-BountyChecklist/
-├── manifest.json           # Extension manifest
+├── manifest.json                  # Firefox-ready manifest (base for Chrome build)
+├── package.json                   # Build scripts (node scripts/build.mjs)
+├── scripts/
+│   └── build.mjs                  # Generates dist/chrome manifest.json + copies files
+├── dist/
+│   └── chrome/                    # Chrome build output (load this unpacked in Chrome)
+│       └── manifest.json          # Chrome manifest (side_panel + sidePanel permission)
 ├── background/
-│   └── background.js       # Service worker
+│   └── background.js              # Service worker / event page
 ├── popup/
-│   ├── popup.html         # Popup UI
-│   ├── popup.css          # Popup styles
-│   └── popup.js           # Popup logic
+│   ├── popup.html                 # Popup UI
+│   ├── popup.css                  # Popup styles
+│   └── popup.js                   # Popup logic
 ├── sidebar/
-│   ├── sidebar.html       # Sidebar UI
-│   ├── sidebar.css        # Sidebar styles
-│   └── sidebar.js         # Sidebar logic
+│   ├── sidebar.html               # Sidebar UI
+│   ├── sidebar.css                # Sidebar styles
+│   └── sidebar.js                 # Sidebar logic
 └── assets/
     ├── data/
-    │   └── vulnerabilities.json  # Payload database
-    └── icons/             # Extension icons
+    │   ├── vulnerabilities.json   # Built-in technique checklists, modern playbooks + payload mappings
+    │   ├── payloads-bundle.json   # Offline bundle of all 33,589 payloads (instant copy + global search)
+    │   ├── payloads-manifest.json # Offline fallback snapshot of payload manifest
+    │   └── external-sources.json  # Offline fallback snapshot of external sources
+    └── icons/                     # Extension icons
 ```
 
 ## Screenshots
@@ -128,7 +165,7 @@ Contributions are welcome! Please feel free to submit issues or pull requests.
 
 ## License
 
-MIT License - feel free to use, modify, and distribute.
+MIT License - free to use, modify, and distribute.
 
 ## Disclaimer
 

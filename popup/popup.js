@@ -1,53 +1,33 @@
 // BountyChecklist Popup
 (function() {
-  const categories = [
-    { id: '2fa-bypass', name: '2FA', icon: '🔐' },
-    { id: '403-bypass', name: '403 Bypass', icon: '🚫' },
-    { id: 'acount-takeover', name: 'ATO', icon: '🔍' },
-    { id: 'admin-panal', name: 'Admin', icon: '⚙️' },
-    { id: 'sql-injection', name: 'SQLi', icon: '💉' },
-    { id: 'xss', name: 'XSS', icon: '⚠️' },
-    { id: 'ssrf', name: 'SSRF', icon: '🔄' },
-    { id: 'rce', name: 'RCE', icon: '💻' },
-    { id: 'ssti', name: 'SSTI', icon: '📝' },
-    { id: 'xxe', name: 'XXE', icon: '📄' },
-    { id: 'cmd-injection', name: 'CMD', icon: '⌨️' },
-    { id: 'path-traversal', name: 'LFI/PT', icon: '📂' },
-    { id: 'open-redirect', name: 'Redirect', icon: '🔀' },
-    { id: 'subdomain-takeover', name: 'Sub Takeover', icon: '🌐' },
-    { id: 'graphql', name: 'GraphQL', icon: '🔷' },
-    { id: 'jwt-testing', name: 'JWT', icon: '🎫' },
-    { id: 'html-injection', name: 'HTMLi', icon: '🏷️' },
-    { id: 'wordpress-testing', name: 'WordPress', icon: '📝' },
-    { id: 'bug-bounty-dorks', name: 'Dorks', icon: '🔍' }
-  ];
+  var categories = [];
 
   document.addEventListener('DOMContentLoaded', init);
 
   function init() {
     loadTheme();
-    renderCategories();
+    loadCategories();
     setupEvents();
   }
 
   function loadTheme() {
     chrome.runtime.sendMessage({ type: 'GET_THEME' }, function(res) {
-      const theme = res.theme || 'light';
+      var theme = (res && res.theme) || 'dark';
       document.documentElement.setAttribute('data-theme', theme);
       updateThemeIcon(theme);
     });
   }
 
   function toggleTheme() {
-    const current = document.documentElement.getAttribute('data-theme');
-    const next = current === 'dark' ? 'light' : 'dark';
+    var current = document.documentElement.getAttribute('data-theme');
+    var next = current === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
     chrome.runtime.sendMessage({ type: 'SET_THEME', theme: next });
     updateThemeIcon(next);
   }
 
   function updateThemeIcon(theme) {
-    const icon = document.getElementById('themeIcon');
+    var icon = document.getElementById('themeIcon');
     if (icon) {
       if (theme === 'dark') {
         icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
@@ -57,41 +37,154 @@
     }
   }
 
+  function loadCategories() {
+    Promise.all([
+      fetch(chrome.runtime.getURL('assets/data/vulnerabilities.json'))
+        .then(function(r) { return r.json(); })
+        .catch(function() { return null; }),
+      fetch(chrome.runtime.getURL('assets/data/payloads-manifest.json'))
+        .then(function(r) { return r.json(); })
+        .catch(function() { return null; })
+    ]).then(function(res) {
+      var data = res[0];
+      var manifest = res[1];
+      var usedPayload = {};
+
+      if (data && Array.isArray(data.categories)) {
+        data.categories.forEach(function(cat) {
+          if (cat.payloadCategory) usedPayload[cat.payloadCategory] = true;
+          categories.push({
+            id: cat.id,
+            name: cat.name,
+            icon: cat.icon || '📌'
+          });
+        });
+      }
+
+      if (manifest && Array.isArray(manifest.files)) {
+        manifest.files.forEach(function(file) {
+          if (!usedPayload[file.category]) {
+            categories.push({
+              id: file.category,
+              name: file.name || file.category,
+              icon: '⚡'
+            });
+          }
+        });
+      }
+
+      categories.push({ id: 'external-sources', name: 'External Sources', icon: '🌐' });
+      renderCategories();
+    });
+  }
+
   function renderCategories() {
-    const grid = document.getElementById('categories');
+    var grid = document.getElementById('categories');
     if (!grid) return;
-    const cats = categories.map(function(c) {
-      return '<div class="cat-item" data-id="' + c.id + '"><span class="cat-icon">' + c.icon + '</span><span>' + c.name + '</span></div>';
+    var cats = categories.map(function(c) {
+      return '<div class="cat-item" data-id="' + escapeHtml(c.id) + '"><span class="cat-icon">' + escapeHtml(c.icon) + '</span><span>' + escapeHtml(c.name) + '</span></div>';
     }).join('');
     grid.innerHTML = cats;
 
     grid.querySelectorAll('.cat-item').forEach(function(item) {
       item.addEventListener('click', function() {
-        openSidepanel();
+        openSidepanel(item.dataset.id);
       });
     });
   }
 
-  function openSidepanel() {
-    chrome.runtime.sendMessage({ type: 'OPEN_SIDEPANEL' }, function() {
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function openSidepanel(categoryId) {
+    if (categoryId) {
+      chrome.storage.local.set({ pendingCategory: categoryId });
+    }
+
+    // Firefox: sidebar_action API. Call directly from the click handler so it counts as a user action.
+    if (typeof browser !== 'undefined' && browser.sidebarAction && typeof browser.sidebarAction.open === 'function') {
+      try {
+        var ffPromise = browser.sidebarAction.open();
+        if (ffPromise && typeof ffPromise.then === 'function') {
+          ffPromise.then(function() {
+            window.close();
+          }).catch(function() {
+            sendOpenMessage(categoryId);
+          });
+        } else {
+          window.close();
+        }
+        return;
+      } catch (e) {
+        // Fall through to background message
+      }
+    }
+
+    // Chrome: open side panel directly from the click handler when available.
+    if (chrome.sidePanel && typeof chrome.sidePanel.open === 'function') {
+      chrome.tabs.query({ active: true, currentWindow: true }, function(tabs) {
+        if (!tabs || !tabs[0]) {
+          sendOpenMessage(categoryId);
+          return;
+        }
+        try {
+          var panelPromise = chrome.sidePanel.open({ tabId: tabs[0].id });
+          if (panelPromise && typeof panelPromise.then === 'function') {
+            panelPromise.then(function() {
+              window.close();
+            }).catch(function() {
+              sendOpenMessage(categoryId);
+            });
+          } else {
+            sendOpenMessage(categoryId);
+          }
+        } catch (e) {
+          sendOpenMessage(categoryId);
+        }
+      });
+      return;
+    }
+
+    sendOpenMessage(categoryId);
+  }
+
+  function sendOpenMessage(categoryId) {
+    chrome.runtime.sendMessage({ type: 'OPEN_SIDEPANEL', categoryId: categoryId }, function() {
       window.close();
     });
   }
 
   function setupEvents() {
-    const openBtn = document.getElementById('openSidebar');
+    var openBtn = document.getElementById('openSidebar');
     if (openBtn) {
-      openBtn.addEventListener('click', openSidepanel);
+      openBtn.addEventListener('click', function() { openSidepanel(null); });
     }
 
-    const themeBtn = document.getElementById('themeBtn');
+    var themeBtn = document.getElementById('themeBtn');
     if (themeBtn) {
       themeBtn.addEventListener('click', toggleTheme);
     }
 
-    const randomBtn = document.getElementById('randomBtn');
+    var randomBtn = document.getElementById('randomBtn');
     if (randomBtn) {
-      randomBtn.addEventListener('click', openSidepanel);
+      randomBtn.addEventListener('click', function() { openSidepanel(null); });
+    }
+
+    var headersBtn = document.getElementById('headersBtn');
+    if (headersBtn) {
+      headersBtn.addEventListener('click', function() { openSidepanel(null); });
+    }
+
+    var favsBtn = document.getElementById('favsBtn');
+    if (favsBtn) {
+      favsBtn.addEventListener('click', function() { openSidepanel(null); });
     }
   }
 })();

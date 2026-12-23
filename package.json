@@ -1,0 +1,9 @@
+{
+  "name": "bountychecklist-extension",
+  "version": "2.2.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:chrome": "node scripts/build.mjs"
+  }
+}
