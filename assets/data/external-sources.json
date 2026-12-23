@@ -1,6 +1,6 @@
 {
   "name": "External Payload Sources",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "lastChecked": "2026-12-23",
   "note": "Curated third-party payload, wordlist, and cheat sheet repositories. Metadata is refreshed by the scheduled GitHub Action; links point to the upstream projects.",
   "sources": [
@@ -13,14 +13,7 @@
       "rawBase": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/",
       "category": "wordlists",
       "description": "The security tester's companion: curated usernames, passwords, URLs, fuzzing payloads, sensitive data patterns, web shells, and more.",
-      "tags": [
-        "wordlists",
-        "fuzzing",
-        "content-discovery",
-        "dns",
-        "passwords",
-        "lfi"
-      ],
+      "tags": ["wordlists", "fuzzing", "content-discovery", "dns", "passwords", "lfi"],
       "stars": 75500,
       "updated": "2026-12-23",
       "featured": true,
@@ -127,17 +120,7 @@
       "rawBase": "https://raw.githubusercontent.com/swisskyrepo/PayloadsAllTheThings/master/",
       "category": "payloads",
       "description": "The definitive community-driven encyclopedia of web security payloads, bypasses, and exploitation methodologies.",
-      "tags": [
-        "payloads",
-        "web",
-        "cheatsheets",
-        "xss",
-        "sqli",
-        "ssrf",
-        "ssti",
-        "xxe",
-        "lfi"
-      ],
+      "tags": ["payloads", "web", "cheatsheets", "xss", "sqli", "ssrf", "ssti", "xxe", "lfi"],
       "stars": 83817,
       "updated": "2026-12-23",
       "featured": true,
@@ -243,15 +226,7 @@
       "rawBase": "https://raw.githubusercontent.com/payload-box/sql-injection-payload-list/main/",
       "category": "payloads",
       "description": "SQL injection payload lists grouped by database engine and an all-in-one Burp Intruder wordlist.",
-      "tags": [
-        "sqli",
-        "mysql",
-        "postgresql",
-        "mssql",
-        "oracle",
-        "sqlite",
-        "burp"
-      ],
+      "tags": ["sqli", "mysql", "postgresql", "mssql", "oracle", "sqlite", "burp"],
       "stars": 186,
       "updated": "2026-12-23",
       "links": [
@@ -296,14 +271,7 @@
       "rawBase": "https://raw.githubusercontent.com/InfoSecWarrior/Offensive-Payloads/main/",
       "category": "payloads",
       "description": "Plain-text payload lists and wordlists for XSS, SQLi, SSRF, command injection, LFI, HTML injection, and file extensions.",
-      "tags": [
-        "payloads",
-        "xss",
-        "sqli",
-        "ssrf",
-        "command-injection",
-        "lfi"
-      ],
+      "tags": ["payloads", "xss", "sqli", "ssrf", "command-injection", "lfi"],
       "stars": 469,
       "updated": "2026-12-23",
       "links": [
@@ -388,12 +356,7 @@
       "rawBase": "https://raw.githubusercontent.com/fuzzdb-project/fuzzdb/master/",
       "category": "wordlists",
       "description": "Dictionary of attack patterns and primitives for black-box application fault injection and resource discovery.",
-      "tags": [
-        "fuzzing",
-        "attack-patterns",
-        "wordlists",
-        "payloads"
-      ],
+      "tags": ["fuzzing", "attack-patterns", "wordlists", "payloads"],
       "stars": 9034,
       "updated": "2026-12-23",
       "links": []
@@ -407,12 +370,7 @@
       "rawBase": "https://raw.githubusercontent.com/payload-box/xss-payload-list/main/",
       "category": "payloads",
       "description": "XSS payload collection organized by basic, bypass, polyglot, blind, CSP bypass, WAF bypass, and framework-specific payloads.",
-      "tags": [
-        "xss",
-        "waf-bypass",
-        "polyglots",
-        "csp-bypass"
-      ],
+      "tags": ["xss", "waf-bypass", "polyglots", "csp-bypass"],
       "stars": 246,
       "updated": "2026-12-23",
       "links": []
@@ -426,11 +384,7 @@
       "rawBase": "https://raw.githubusercontent.com/payload-box/command-injection-payload-list/main/",
       "category": "payloads",
       "description": "Command injection payloads organized by technique, operating system, and filter-bypass scenario.",
-      "tags": [
-        "command-injection",
-        "rce",
-        "waf-bypass"
-      ],
+      "tags": ["command-injection", "rce", "waf-bypass"],
       "stars": 135,
       "updated": "2026-12-23",
       "links": []
@@ -444,11 +398,7 @@
       "rawBase": "https://raw.githubusercontent.com/payload-box/waf-bypass-payload-list/main/",
       "category": "payloads",
       "description": "WAF bypass payload lists and obfuscation techniques for common filters and web application firewalls.",
-      "tags": [
-        "waf-bypass",
-        "payloads",
-        "obfuscation"
-      ],
+      "tags": ["waf-bypass", "payloads", "obfuscation"],
       "stars": 21,
       "updated": "2026-12-23",
       "links": []
@@ -462,12 +412,7 @@
       "rawBase": "https://raw.githubusercontent.com/1N3/IntruderPayloads/master/",
       "category": "payloads",
       "description": "Burp Suite Intruder payloads, BurpBounty payloads, fuzz lists, malicious file uploads, and web pentesting checklists.",
-      "tags": [
-        "burp",
-        "intruder",
-        "fuzzing",
-        "web"
-      ],
+      "tags": ["burp", "intruder", "fuzzing", "web"],
       "stars": 4006,
       "updated": "2026-12-23",
       "links": []
@@ -481,11 +426,7 @@
       "rawBase": "https://raw.githubusercontent.com/Bo0oM/fuzz.txt/master/",
       "category": "wordlists",
       "description": "Potentially dangerous files and paths wordlist for content discovery.",
-      "tags": [
-        "content-discovery",
-        "fuzzing",
-        "wordlists"
-      ],
+      "tags": ["content-discovery", "fuzzing", "wordlists"],
       "stars": 3413,
       "updated": "2026-12-23",
       "links": [
@@ -505,12 +446,7 @@
       "rawBase": "https://raw.githubusercontent.com/TheKingOfDuck/fuzzDicts/master/",
       "category": "wordlists",
       "description": "Large collection of web fuzzing dictionaries covering directories, parameters, APIs, and application-specific paths.",
-      "tags": [
-        "fuzzing",
-        "wordlists",
-        "content-discovery",
-        "parameters"
-      ],
+      "tags": ["fuzzing", "wordlists", "content-discovery", "parameters"],
       "stars": 8449,
       "updated": "2026-12-23",
       "links": []
@@ -524,11 +460,7 @@
       "rawBase": "https://raw.githubusercontent.com/0xsobky/HackVault/master/",
       "category": "payloads",
       "description": "Container repository of public web hacks and payload collections.",
-      "tags": [
-        "payloads",
-        "web",
-        "hacking"
-      ],
+      "tags": ["payloads", "web", "hacking"],
       "stars": 2035,
       "updated": "2026-12-23",
       "links": []
@@ -543,12 +475,7 @@
       "rawBase": "https://raw.githubusercontent.com/assetnote/wordlists/master/",
       "category": "wordlists",
       "description": "Automated and manual wordlists generated from real-world internet scan data for content discovery and subdomains.",
-      "tags": [
-        "wordlists",
-        "content-discovery",
-        "subdomains",
-        "recon"
-      ],
+      "tags": ["wordlists", "content-discovery", "subdomains", "recon"],
       "stars": 1761,
       "updated": "2026-12-23",
       "links": []
@@ -562,13 +489,136 @@
       "rawBase": "https://raw.githubusercontent.com/streaak/keyhacks/master/",
       "category": "recon",
       "description": "Quick ways to validate leaked API keys and tokens found during bug bounty recon.",
-      "tags": [
-        "api-keys",
-        "recon",
-        "validation",
-        "tokens"
-      ],
+      "tags": ["api-keys", "recon", "validation", "tokens"],
       "stars": 6405,
+      "updated": "2026-12-23",
+      "links": []
+    },
+    {
+      "id": "hacktricks",
+      "name": "HackTricks",
+      "repo": "HackTricks-wiki/hacktricks",
+      "url": "https://github.com/HackTricks-wiki/hacktricks",
+      "branch": "master",
+      "rawBase": "https://raw.githubusercontent.com/HackTricks-wiki/hacktricks/master/",
+      "category": "cheatsheets",
+      "description": "Community pentest wiki covering web, cloud, CI/CD, AI, and platform-specific exploitation, bypass, and privilege escalation techniques.",
+      "tags": ["cheatsheets", "web", "cloud", "bypass", "methodology"],
+      "stars": 13015,
+      "updated": "2026-12-23",
+      "featured": true,
+      "links": []
+    },
+    {
+      "id": "nuclei-templates",
+      "name": "ProjectDiscovery Nuclei Templates",
+      "repo": "projectdiscovery/nuclei-templates",
+      "url": "https://github.com/projectdiscovery/nuclei-templates",
+      "branch": "main",
+      "rawBase": "https://raw.githubusercontent.com/projectdiscovery/nuclei-templates/main/",
+      "category": "templates",
+      "description": "Community-curated YAML templates for Nuclei: CVEs, exposures, misconfigurations, default logins, DAST fuzzing, and cloud checks.",
+      "tags": ["nuclei", "templates", "cve", "scanner", "dast"],
+      "stars": 13605,
+      "updated": "2026-12-23",
+      "featured": true,
+      "links": []
+    },
+    {
+      "id": "owasp-wstg",
+      "name": "OWASP Web Security Testing Guide",
+      "repo": "OWASP/wstg",
+      "url": "https://github.com/OWASP/wstg",
+      "branch": "master",
+      "rawBase": "https://raw.githubusercontent.com/OWASP/wstg/master/",
+      "category": "methodology",
+      "description": "Comprehensive open-source guide to testing web applications and web services, with WSTG checklists and test cases.",
+      "tags": ["methodology", "owasp", "testing", "checklist"],
+      "stars": 10731,
+      "updated": "2026-12-23",
+      "links": []
+    },
+    {
+      "id": "owasp-cheatsheets",
+      "name": "OWASP Cheat Sheet Series",
+      "repo": "OWASP/CheatSheetSeries",
+      "url": "https://github.com/OWASP/CheatSheetSeries",
+      "branch": "master",
+      "rawBase": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/master/",
+      "category": "cheatsheets",
+      "description": "Concise, high-value application security guidance covering prevention, remediation, and secure implementation patterns.",
+      "tags": ["cheatsheets", "defense", "remediation", "owasp"],
+      "stars": 34612,
+      "updated": "2026-12-23",
+      "links": []
+    },
+    {
+      "id": "all-about-bug-bounty",
+      "name": "AllAboutBugBounty",
+      "repo": "daffainfo/AllAboutBugBounty",
+      "url": "https://github.com/daffainfo/AllAboutBugBounty",
+      "branch": "master",
+      "rawBase": "https://raw.githubusercontent.com/daffainfo/AllAboutBugBounty/master/",
+      "category": "payloads",
+      "description": "Practical bug bounty notes covering bypasses, payloads, and technique references organized by vulnerability type.",
+      "tags": ["payloads", "bypass", "bug-bounty", "notes"],
+      "stars": 7143,
+      "updated": "2026-12-23",
+      "links": []
+    },
+    {
+      "id": "edoverflow-cheatsheet",
+      "name": "EdOverflow Bug Bounty Cheatsheet",
+      "repo": "EdOverflow/bugbounty-cheatsheet",
+      "url": "https://github.com/EdOverflow/bugbounty-cheatsheet",
+      "branch": "master",
+      "rawBase": "https://raw.githubusercontent.com/EdOverflow/bugbounty-cheatsheet/master/",
+      "category": "payloads",
+      "description": "Compact collection of interesting payloads, tips, and tricks for bug bounty hunters.",
+      "tags": ["payloads", "tips", "bypass", "bug-bounty"],
+      "stars": 6609,
+      "updated": "2026-12-23",
+      "links": []
+    },
+    {
+      "id": "onelistforall",
+      "name": "OneListForAll",
+      "repo": "six2dez/OneListForAll",
+      "url": "https://github.com/six2dez/OneListForAll",
+      "branch": "main",
+      "rawBase": "https://raw.githubusercontent.com/six2dez/OneListForAll/main/",
+      "category": "wordlists",
+      "description": "Large rockyou-style collection of category-specific wordlists for web content discovery and fuzzing.",
+      "tags": ["wordlists", "fuzzing", "content-discovery"],
+      "stars": 3317,
+      "updated": "2026-12-23",
+      "links": []
+    },
+    {
+      "id": "nahamsec-resources",
+      "name": "NahamSec Bug Bounty Resources",
+      "repo": "nahamsec/Resources-for-Beginner-Bug-Bounty-Hunters",
+      "url": "https://github.com/nahamsec/Resources-for-Beginner-Bug-Bounty-Hunters",
+      "branch": "master",
+      "rawBase": "https://raw.githubusercontent.com/nahamsec/Resources-for-Beginner-Bug-Bounty-Hunters/master/",
+      "category": "learning",
+      "description": "Curated reading, videos, tools, and practice resources for people getting started in bug bounty hunting.",
+      "tags": ["learning", "resources", "bug-bounty", "practice"],
+      "stars": 12408,
+      "updated": "2026-12-23",
+      "links": []
+    },
+    {
+      "id": "hacker101",
+      "name": "Hacker101",
+      "repo": "Hacker0x01/hacker101",
+      "url": "https://github.com/Hacker0x01/hacker101",
+      "branch": "master",
+      "rawBase": "https://raw.githubusercontent.com/Hacker0x01/hacker101/master/",
+      "category": "learning",
+      "description": "Source and curriculum for Hacker101, a free web and mobile security class with video lessons and CTF challenges.",
+      "tags": ["learning", "ctf", "training", "web", "mobile"],
+      "stars": 14681,
       "updated": "2026-12-23",
       "links": []
     }
