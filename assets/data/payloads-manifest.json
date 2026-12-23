@@ -1,6 +1,6 @@
 {
   "name": "BountyChecklist Payloads",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "updated": "2026-12-23",
   "repository": "https://github.com/thisisdarkstar/BountyChecklist-Payloads",
   "baseUrl": "https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/",
@@ -18,7 +18,41 @@
       "updated": "2026-12-23",
       "count": 163,
       "size": 4154,
-      "txtSize": 2749
+      "txtSize": 2749,
+      "kind": "wordlist",
+      "phase": "auth",
+      "cwe": [
+        "CWE-284",
+        "CWE-863"
+      ],
+      "contexts": [
+        "path",
+        "url",
+        "header"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "bug-bounty-dorks.json",
@@ -31,7 +65,36 @@
       "updated": "2026-12-23",
       "count": 93,
       "size": 4519,
-      "txtSize": 3543
+      "txtSize": 3543,
+      "kind": "dorks",
+      "phase": "recon",
+      "cwe": [],
+      "contexts": [
+        "search"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "cloud-metadata.json",
@@ -44,7 +107,38 @@
       "updated": "2026-12-23",
       "count": 82,
       "size": 5534,
-      "txtSize": 4684
+      "txtSize": 4684,
+      "kind": "endpoints",
+      "phase": "infra",
+      "cwe": [
+        "CWE-918"
+      ],
+      "contexts": [
+        "url"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "command-injection.json",
@@ -57,7 +151,41 @@
       "updated": "2026-12-23",
       "count": 146,
       "size": 3785,
-      "txtSize": 2446
+      "txtSize": 2446,
+      "kind": "payloads",
+      "phase": "injection",
+      "cwe": [
+        "CWE-78"
+      ],
+      "contexts": [
+        "command",
+        "body",
+        "query",
+        "header"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "cors.json",
@@ -70,7 +198,38 @@
       "updated": "2026-12-23",
       "count": 68,
       "size": 2573,
-      "txtSize": 1851
+      "txtSize": 1851,
+      "kind": "payloads",
+      "phase": "client",
+      "cwe": [
+        "CWE-942"
+      ],
+      "contexts": [
+        "header"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "crlf-injection.json",
@@ -83,7 +242,41 @@
       "updated": "2026-12-23",
       "count": 79,
       "size": 3354,
-      "txtSize": 2517
+      "txtSize": 2517,
+      "kind": "payloads",
+      "phase": "protocol",
+      "cwe": [
+        "CWE-93",
+        "CWE-113"
+      ],
+      "contexts": [
+        "header",
+        "url",
+        "body"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "csrf.json",
@@ -96,7 +289,40 @@
       "updated": "2026-12-23",
       "count": 49,
       "size": 6302,
-      "txtSize": 5540
+      "txtSize": 5540,
+      "kind": "payloads",
+      "phase": "auth",
+      "cwe": [
+        "CWE-352"
+      ],
+      "contexts": [
+        "html",
+        "form",
+        "body"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "deserialization.json",
@@ -109,7 +335,40 @@
       "updated": "2026-12-23",
       "count": 81,
       "size": 3363,
-      "txtSize": 2420
+      "txtSize": 2420,
+      "kind": "payloads",
+      "phase": "injection",
+      "cwe": [
+        "CWE-502"
+      ],
+      "contexts": [
+        "body",
+        "cookie",
+        "serialized"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "file-upload.json",
@@ -122,7 +381,39 @@
       "updated": "2026-12-23",
       "count": 115,
       "size": 2965,
-      "txtSize": 1899
+      "txtSize": 1899,
+      "kind": "payloads",
+      "phase": "injection",
+      "cwe": [
+        "CWE-434"
+      ],
+      "contexts": [
+        "filename",
+        "body"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "graphql.json",
@@ -135,7 +426,41 @@
       "updated": "2026-12-23",
       "count": 66,
       "size": 6151,
-      "txtSize": 5157
+      "txtSize": 5157,
+      "kind": "payloads",
+      "phase": "injection",
+      "cwe": [
+        "CWE-200",
+        "CWE-943"
+      ],
+      "contexts": [
+        "json",
+        "graphql",
+        "body"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
     },
     {
       "file": "host-header-injection.json",
@@ -148,7 +473,39 @@
       "updated": "2026-12-23",
       "count": 88,
       "size": 2769,
-      "txtSize": 1864
+      "txtSize": 1864,
+      "kind": "payloads",
+      "phase": "protocol",
+      "cwe": [
+        "CWE-644"
+      ],
+      "contexts": [
+        "header",
+        "host"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "html-injection.json",
@@ -161,7 +518,40 @@
       "updated": "2026-12-23",
       "count": 90,
       "size": 4315,
-      "txtSize": 3371
+      "txtSize": 3371,
+      "kind": "payloads",
+      "phase": "client",
+      "cwe": [
+        "CWE-79"
+      ],
+      "contexts": [
+        "html",
+        "body",
+        "url"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "http-request-smuggling.json",
@@ -174,7 +564,39 @@
       "updated": "2026-12-23",
       "count": 66,
       "size": 3555,
-      "txtSize": 3065
+      "txtSize": 3065,
+      "kind": "payloads",
+      "phase": "protocol",
+      "cwe": [
+        "CWE-444"
+      ],
+      "contexts": [
+        "header",
+        "body"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "idor.json",
@@ -187,7 +609,41 @@
       "updated": "2026-12-23",
       "count": 104,
       "size": 1901,
-      "txtSize": 895
+      "txtSize": 895,
+      "kind": "payloads",
+      "phase": "auth",
+      "cwe": [
+        "CWE-639"
+      ],
+      "contexts": [
+        "url",
+        "query",
+        "path",
+        "json"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "jwt.json",
@@ -200,7 +656,40 @@
       "updated": "2026-12-23",
       "count": 96,
       "size": 4178,
-      "txtSize": 2830
+      "txtSize": 2830,
+      "kind": "payloads",
+      "phase": "auth",
+      "cwe": [
+        "CWE-347"
+      ],
+      "contexts": [
+        "header",
+        "cookie",
+        "json"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "ldap-injection.json",
@@ -213,7 +702,40 @@
       "updated": "2026-12-23",
       "count": 80,
       "size": 2291,
-      "txtSize": 1500
+      "txtSize": 1500,
+      "kind": "payloads",
+      "phase": "injection",
+      "cwe": [
+        "CWE-90"
+      ],
+      "contexts": [
+        "query",
+        "json",
+        "body"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "lfi.json",
@@ -226,7 +748,41 @@
       "updated": "2026-12-23",
       "count": 122,
       "size": 4468,
-      "txtSize": 3350
+      "txtSize": 3350,
+      "kind": "payloads",
+      "phase": "injection",
+      "cwe": [
+        "CWE-98",
+        "CWE-22"
+      ],
+      "contexts": [
+        "path",
+        "query",
+        "url"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "nosql-injection.json",
@@ -239,7 +795,40 @@
       "updated": "2026-12-23",
       "count": 105,
       "size": 4757,
-      "txtSize": 3401
+      "txtSize": 3401,
+      "kind": "payloads",
+      "phase": "injection",
+      "cwe": [
+        "CWE-943"
+      ],
+      "contexts": [
+        "json",
+        "body",
+        "query"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "oauth.json",
@@ -252,7 +841,41 @@
       "updated": "2026-12-23",
       "count": 112,
       "size": 4855,
-      "txtSize": 3822
+      "txtSize": 3822,
+      "kind": "payloads",
+      "phase": "auth",
+      "cwe": [
+        "CWE-287",
+        "CWE-601"
+      ],
+      "contexts": [
+        "url",
+        "query",
+        "redirect"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "open-redirect.json",
@@ -265,7 +888,40 @@
       "updated": "2026-12-23",
       "count": 112,
       "size": 3386,
-      "txtSize": 2326
+      "txtSize": 2326,
+      "kind": "payloads",
+      "phase": "client",
+      "cwe": [
+        "CWE-601"
+      ],
+      "contexts": [
+        "url",
+        "query",
+        "path"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "parameters.json",
@@ -278,7 +934,38 @@
       "updated": "2026-12-23",
       "count": 419,
       "size": 6321,
-      "txtSize": 3137
+      "txtSize": 3137,
+      "kind": "wordlist",
+      "phase": "recon",
+      "cwe": [],
+      "contexts": [
+        "query",
+        "json",
+        "body"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "path-traversal.json",
@@ -291,7 +978,40 @@
       "updated": "2026-12-23",
       "count": 28179,
       "size": 2634540,
-      "txtSize": 2388165
+      "txtSize": 2388165,
+      "kind": "wordlist",
+      "phase": "injection",
+      "cwe": [
+        "CWE-22"
+      ],
+      "contexts": [
+        "path",
+        "url",
+        "filename"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "prototype-pollution.json",
@@ -304,7 +1024,40 @@
       "updated": "2026-12-23",
       "count": 80,
       "size": 3534,
-      "txtSize": 2606
+      "txtSize": 2606,
+      "kind": "payloads",
+      "phase": "client",
+      "cwe": [
+        "CWE-1321"
+      ],
+      "contexts": [
+        "json",
+        "query",
+        "body"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "rce.json",
@@ -317,7 +1070,42 @@
       "updated": "2026-12-23",
       "count": 129,
       "size": 4772,
-      "txtSize": 3556
+      "txtSize": 3556,
+      "kind": "payloads",
+      "phase": "injection",
+      "cwe": [
+        "CWE-78",
+        "CWE-94"
+      ],
+      "contexts": [
+        "command",
+        "body",
+        "query",
+        "header"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "sensitive-endpoints.json",
@@ -330,7 +1118,39 @@
       "updated": "2026-12-23",
       "count": 307,
       "size": 6531,
-      "txtSize": 4105
+      "txtSize": 4105,
+      "kind": "endpoints",
+      "phase": "recon",
+      "cwe": [
+        "CWE-200"
+      ],
+      "contexts": [
+        "path",
+        "url"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "sql-injection.json",
@@ -343,7 +1163,43 @@
       "updated": "2026-03-20",
       "count": 808,
       "size": 25118,
-      "txtSize": 19023
+      "txtSize": 19023,
+      "kind": "payloads",
+      "phase": "injection",
+      "cwe": [
+        "CWE-89"
+      ],
+      "contexts": [
+        "sql",
+        "query",
+        "body",
+        "json",
+        "cookie",
+        "header"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "ssrf.json",
@@ -356,7 +1212,41 @@
       "updated": "2026-03-20",
       "count": 350,
       "size": 12805,
-      "txtSize": 10148
+      "txtSize": 10148,
+      "kind": "payloads",
+      "phase": "infra",
+      "cwe": [
+        "CWE-918"
+      ],
+      "contexts": [
+        "url",
+        "body",
+        "json",
+        "header"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "ssti.json",
@@ -369,7 +1259,41 @@
       "updated": "2026-12-23",
       "count": 87,
       "size": 4614,
-      "txtSize": 3663
+      "txtSize": 3663,
+      "kind": "payloads",
+      "phase": "injection",
+      "cwe": [
+        "CWE-1336",
+        "CWE-94"
+      ],
+      "contexts": [
+        "template",
+        "body",
+        "query"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "subdomain-takeover.json",
@@ -382,7 +1306,39 @@
       "updated": "2026-12-23",
       "count": 112,
       "size": 2730,
-      "txtSize": 1696
+      "txtSize": 1696,
+      "kind": "wordlist",
+      "phase": "infra",
+      "cwe": [
+        "CWE-350"
+      ],
+      "contexts": [
+        "host",
+        "dns"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "web-cache-poisoning.json",
@@ -395,7 +1351,40 @@
       "updated": "2026-12-23",
       "count": 118,
       "size": 3911,
-      "txtSize": 2808
+      "txtSize": 2808,
+      "kind": "payloads",
+      "phase": "protocol",
+      "cwe": [
+        "CWE-349"
+      ],
+      "contexts": [
+        "header",
+        "url",
+        "cookie"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "wordpress.json",
@@ -408,7 +1397,40 @@
       "updated": "2026-12-23",
       "count": 43,
       "size": 1372,
-      "txtSize": 914
+      "txtSize": 914,
+      "kind": "endpoints",
+      "phase": "infra",
+      "cwe": [
+        "CWE-200"
+      ],
+      "contexts": [
+        "path",
+        "url",
+        "body"
+      ],
+      "deprecated": false,
+      "top": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
     },
     {
       "file": "xpath-injection.json",
@@ -421,7 +1443,40 @@
       "updated": "2026-12-23",
       "count": 78,
       "size": 2419,
-      "txtSize": 1608
+      "txtSize": 1608,
+      "kind": "payloads",
+      "phase": "injection",
+      "cwe": [
+        "CWE-643"
+      ],
+      "contexts": [
+        "xml",
+        "query",
+        "body"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "xss.json",
@@ -434,7 +1489,41 @@
       "updated": "2026-03-20",
       "count": 916,
       "size": 81026,
-      "txtSize": 72927
+      "txtSize": 72927,
+      "kind": "payloads",
+      "phase": "client",
+      "cwe": [
+        "CWE-79"
+      ],
+      "contexts": [
+        "html",
+        "attr",
+        "js",
+        "url"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     {
       "file": "xxe.json",
@@ -447,7 +1536,78 @@
       "updated": "2026-12-23",
       "count": 46,
       "size": 4989,
-      "txtSize": 4271
+      "txtSize": 4271,
+      "kind": "payloads",
+      "phase": "injection",
+      "cwe": [
+        "CWE-611"
+      ],
+      "contexts": [
+        "xml",
+        "body"
+      ],
+      "deprecated": false,
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     }
-  ]
+  ],
+  "schemaVersion": "1.1",
+  "phases": [
+    {
+      "id": "recon",
+      "name": "Recon & Surface Mapping",
+      "order": 1
+    },
+    {
+      "id": "auth",
+      "name": "Authentication & Authorization",
+      "order": 2
+    },
+    {
+      "id": "injection",
+      "name": "Input Injection",
+      "order": 3
+    },
+    {
+      "id": "client",
+      "name": "Client-Side",
+      "order": 4
+    },
+    {
+      "id": "protocol",
+      "name": "Protocol, HTTP & Caching",
+      "order": 5
+    },
+    {
+      "id": "infra",
+      "name": "Infrastructure, Cloud & Platforms",
+      "order": 6
+    }
+  ],
+  "kinds": {
+    "payloads": "Test payloads",
+    "wordlist": "Fuzzing wordlist",
+    "endpoints": "Endpoints & paths",
+    "dorks": "Search dorks"
+  }
 }

@@ -37,6 +37,22 @@
     ['lower', 'lowercase']
   ];
 
+  var FALLBACK_KIND_LABELS = {
+    payloads: 'Test payloads',
+    wordlist: 'Fuzzing wordlist',
+    endpoints: 'Endpoints & paths',
+    dorks: 'Search dorks'
+  };
+
+  var FALLBACK_PHASE_LABELS = {
+    recon: 'Recon',
+    auth: 'Auth & AuthZ',
+    injection: 'Injection',
+    client: 'Client-Side',
+    protocol: 'Protocol',
+    infra: 'Infra & Cloud'
+  };
+
   var data = null;
   var payloadManifest = { baseUrl: PAYLOAD_REPO_BASE, files: [] };
   var externalSources = null;
@@ -219,7 +235,9 @@
             files: m.files,
             totalPayloads: total,
             updated: m.updated || '',
-            version: m.version || ''
+            version: m.version || '',
+            phases: Array.isArray(m.phases) ? m.phases : [],
+            kinds: (m.kinds && typeof m.kinds === 'object') ? m.kinds : {}
           };
         }
       })
@@ -489,6 +507,68 @@
     return null;
   }
 
+  function getKindLabel(kind) {
+    if (!kind) return '';
+    if (payloadManifest.kinds && payloadManifest.kinds[kind]) return payloadManifest.kinds[kind];
+    return FALLBACK_KIND_LABELS[kind] || kind;
+  }
+
+  function getPhaseLabel(phase) {
+    if (!phase) return '';
+    if (FALLBACK_PHASE_LABELS[phase]) return FALLBACK_PHASE_LABELS[phase];
+    if (Array.isArray(payloadManifest.phases)) {
+      for (var i = 0; i < payloadManifest.phases.length; i++) {
+        if (payloadManifest.phases[i].id === phase) {
+          return payloadManifest.phases[i].shortName || payloadManifest.phases[i].name || phase;
+        }
+      }
+    }
+    return phase;
+  }
+
+  function getPayloadBadgesHtml(fileEntry) {
+    if (!fileEntry) return '';
+    var badges = [];
+    if (fileEntry.kind) {
+      badges.push('<span class="meta-badge kind-' + esc(fileEntry.kind) + '">' + esc(getKindLabel(fileEntry.kind)) + '</span>');
+    }
+    if (fileEntry.phase) {
+      badges.push('<span class="meta-badge phase">' + esc(getPhaseLabel(fileEntry.phase)) + '</span>');
+    }
+    if (Array.isArray(fileEntry.cwe)) {
+      for (var i = 0; i < fileEntry.cwe.length; i++) {
+        badges.push('<span class="meta-badge cwe">' + esc(fileEntry.cwe[i]) + '</span>');
+      }
+    }
+    if (Array.isArray(fileEntry.contexts) && fileEntry.contexts.length) {
+      badges.push('<span class="meta-badge ctx">ctx: ' + esc(fileEntry.contexts.join(', ')) + '</span>');
+    }
+    if (fileEntry.deprecated) {
+      badges.push('<span class="meta-badge deprecated">Deprecated</span>');
+    }
+    return badges.length ? '<div class="payload-badges">' + badges.join('') + '</div>' : '';
+  }
+
+  function buildTopList(payloads, fileEntry) {
+    var top = [];
+    var seen = {};
+    if (fileEntry && Array.isArray(fileEntry.top)) {
+      for (var i = 0; i < fileEntry.top.length; i++) {
+        var idx = fileEntry.top[i];
+        if (typeof idx === 'number' && idx >= 0 && idx < payloads.length && !seen[idx]) {
+          seen[idx] = true;
+          top.push(payloads[idx]);
+        }
+      }
+    }
+    return top;
+  }
+
+  function renderPayloadBadges(fileEntry) {
+    var host = document.getElementById('payloadBadges');
+    if (host) host.innerHTML = getPayloadBadgesHtml(fileEntry);
+  }
+
   function checkPendingCategory() {
     try {
       chrome.storage.local.get(['pendingCategory'], function(res) {
@@ -507,9 +587,20 @@
     for (var i = 0; i < categories.length; i++) {
       var cat = categories[i];
       var active = currentCat && currentCat.id === cat.id ? ' active' : '';
-      html += '<div class="cat-item' + active + '" data-id="' + esc(cat.id) + '">' +
+      var fileEntry = cat.payloadCategory ? getPayloadFile(cat.payloadCategory) : null;
+      var titleAttr = '';
+      if (fileEntry) {
+        var metaBits = [];
+        if (fileEntry.kind) metaBits.push(getKindLabel(fileEntry.kind));
+        if (fileEntry.phase) metaBits.push(getPhaseLabel(fileEntry.phase));
+        if (fileEntry.deprecated) metaBits.push('Deprecated');
+        if (metaBits.length) titleAttr = ' title="' + esc(metaBits.join(' · ')) + '"';
+      }
+      html += '<div class="cat-item' + active + '" data-id="' + esc(cat.id) + '"' + titleAttr + '>' +
         '<span class="cat-icon">' + esc(cat.icon) + '</span>' +
-        '<span class="cat-name">' + esc(cat.name) + '</span></div>';
+        '<span class="cat-name">' + esc(cat.name) + '</span>' +
+        (fileEntry && fileEntry.kind ? '<span class="cat-kind kind-' + esc(fileEntry.kind) + '">' + esc(fileEntry.kind) + '</span>' : '') +
+        '</div>';
     }
     categoriesEl.innerHTML = html;
 
@@ -715,7 +806,20 @@
         return '<option value="' + t[0] + '">' + esc(t[1]) + '</option>';
       }).join('');
 
-      var html = '<div class="quick-grab">' +
+      var badgesHtml = getPayloadBadgesHtml(fileEntry);
+      var topList = buildTopList(payloads, fileEntry);
+      var hasTop = topList.length > 0 && topList.length < payloads.length;
+      var scopeRow = '';
+      if (hasTop) {
+        scopeRow = '<div class="payload-scope-row">' +
+          '<div class="scope-switch" role="group" aria-label="Payload list scope">' +
+          '<button class="scope-btn active" data-scope="top">Top ' + topList.length + '</button>' +
+          '<button class="scope-btn" data-scope="all">All ' + Number(payloads.length).toLocaleString() + '</button>' +
+          '</div><span class="scope-hint">High-signal first, then full list</span></div>';
+      }
+
+      var html = (badgesHtml ? '<div id="payloadBadges">' + badgesHtml + '</div>' : '') +
+        '<div class="quick-grab">' +
         '<div class="quick-grab-head"><span class="code-label">Quick grab (curl / wget)</span>' +
         '<a class="mini-link" href="' + esc(txtUrl) + '" target="_blank" rel="noopener">Open .txt</a></div>' +
         '<div class="code-block"><div class="code-header"><span class="code-label">Terminal</span>' +
@@ -723,11 +827,12 @@
         '<pre class="code-content">' + esc(commands) + '</pre></div></div>';
 
       html += '<div class="payload-tools">' +
+        scopeRow +
         '<div class="payload-toolbar">' +
         '<label class="payload-transform-label" for="payloadTransform">Copy as</label>' +
         '<select id="payloadTransform" class="payload-transform">' + transformOptions + '</select>' +
         '</div>' +
-        '<input type="text" id="payloadFilter" class="payload-filter" placeholder="Filter ' + payloads.length.toLocaleString() + ' payloads...">' +
+        '<input type="text" id="payloadFilter" class="payload-filter" placeholder="Filter all ' + Number(payloads.length).toLocaleString() + ' payloads...">' +
         '<div class="payload-meta" id="payloadMeta"></div>' +
         '</div>';
       html += '<div class="payload-grid" id="payloadGrid"></div>';
@@ -735,7 +840,16 @@
 
       container.innerHTML = html;
 
-      var view = { all: payloads, filtered: payloads, limit: PAGE_SIZE, transform: 'raw' };
+      var view = {
+        all: payloads,
+        top: topList,
+        hasTop: hasTop,
+        scope: hasTop ? 'top' : 'all',
+        query: '',
+        filtered: hasTop ? topList : payloads,
+        limit: PAGE_SIZE,
+        transform: 'raw'
+      };
 
       function applyView() {
         var grid = document.getElementById('payloadGrid');
@@ -761,8 +875,11 @@
 
         var meta = document.getElementById('payloadMeta');
         if (meta) {
-          meta.textContent = 'Showing ' + sliceEnd.toLocaleString() + ' of ' + filtered.length.toLocaleString() +
-            (filtered.length !== total ? ' matching (' + total.toLocaleString() + ' total)' : ' payloads');
+          var suffix;
+          if (view.query) suffix = ' matching (' + total.toLocaleString() + ' total)';
+          else if (view.hasTop && view.scope === 'top') suffix = ' top payloads (' + total.toLocaleString() + ' total)';
+          else suffix = ' payloads';
+          meta.textContent = 'Showing ' + sliceEnd.toLocaleString() + ' of ' + filtered.length.toLocaleString() + suffix;
         }
 
         var loadMoreBtn = document.getElementById('loadMoreBtn');
@@ -803,35 +920,64 @@
         });
       }
 
+      function getScopeList() {
+        return (view.hasTop && view.scope === 'top') ? view.top : view.all;
+      }
+
+      function updateScopeButtons() {
+        var btns = container.querySelectorAll('.scope-btn');
+        for (var s = 0; s < btns.length; s++) {
+          btns[s].classList.toggle('active', btns[s].dataset.scope === view.scope);
+        }
+      }
+
+      function applyQuery(rawQuery) {
+        var q = String(rawQuery || '').trim().toLowerCase();
+        view.query = q;
+        if (q) {
+          view.filtered = payloads.filter(function(p) {
+            return p.toLowerCase().indexOf(q) !== -1;
+          });
+        } else {
+          view.filtered = getScopeList();
+        }
+        view.limit = PAGE_SIZE;
+        applyView();
+      }
+
       var filterInput = document.getElementById('payloadFilter');
+      var scopeBtns = container.querySelectorAll('.scope-btn');
+      for (var sb = 0; sb < scopeBtns.length; sb++) {
+        scopeBtns[sb].addEventListener('click', (function(btn) {
+          return function() {
+            view.scope = btn.dataset.scope;
+            if (filterInput) filterInput.value = '';
+            updateScopeButtons();
+            applyQuery('');
+          };
+        })(scopeBtns[sb]));
+      }
+
       // Apply a filter when the user opened this payload from global search.
       if (pendingPayloadQuery && currentCat && currentCat.payloadCategory === fileEntry.category) {
         var initialQuery = pendingPayloadQuery;
         pendingPayloadQuery = '';
-        if (filterInput) filterInput.value = initialQuery;
-        var iq = initialQuery.trim().toLowerCase();
-        if (iq) {
-          view.filtered = payloads.filter(function(p) { return p.toLowerCase().indexOf(iq) !== -1; });
+        if (view.hasTop) {
+          view.scope = 'all';
+          updateScopeButtons();
         }
+        if (filterInput) filterInput.value = initialQuery;
+        applyQuery(initialQuery);
+      } else {
+        applyView();
       }
-
-      applyView();
 
       if (filterInput) {
         var filterTimer;
         filterInput.addEventListener('input', function() {
           clearTimeout(filterTimer);
           filterTimer = setTimeout(function() {
-            var q = filterInput.value.trim().toLowerCase();
-            if (!q) {
-              view.filtered = payloads;
-            } else {
-              view.filtered = payloads.filter(function(p) {
-                return p.toLowerCase().indexOf(q) !== -1;
-              });
-            }
-            view.limit = PAGE_SIZE;
-            applyView();
+            applyQuery(filterInput.value);
           }, 120);
         });
       }

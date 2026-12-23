@@ -16,6 +16,8 @@ A Chrome and Firefox extension for bug bounty hunters providing quick access to 
 - **Copy as curl** - Build a ready-to-run curl command from the active target's URL, token, cookie, method, path, and body
 - **Payload transforms** - Copy payloads raw, URL-encoded (x1/x2), HTML-encoded, JSON-escaped, Base64, or case-swapped
 - **Quick grab commands** - Copy-ready `curl` and `wget` commands for every category's plain-text wordlist
+- **Curated Top Payloads** - Each payload category opens on a 20-item high-signal list (Top) with one click to switch to the full list (All); filtering searches all payloads
+- **Category metadata** - Payload categories are labeled with kind (test payloads / wordlist / endpoints / dorks), testing phase, CWE IDs, and injection contexts from the payload manifest
 - **Payload filter & pagination** - Filter large payload lists (e.g. 28k path traversal payloads) and load more without lag
 - **External Sources** - 14 curated third-party repositories (SecLists, Payloads All The Things, PayloadBox, fuzzdb, ...) with copyable raw URLs
 - **Dark/Light Theme** - Dark by default, toggle available in the header
